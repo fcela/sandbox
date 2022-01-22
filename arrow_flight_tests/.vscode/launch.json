@@ -1,0 +1,73 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug unit tests in library 'arrow-integration-testing'",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--no-run",
+                    "--lib",
+                    "--package=arrow-integration-testing"
+                ],
+                "filter": {
+                    "name": "arrow-integration-testing",
+                    "kind": "lib"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "sourceMap": {
+                "/ext/home/fcela/src": "/home/fcela/src"
+                }
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug executable 'flight-server'",
+            "cargo": {
+                "args": [
+                    "build",
+                    "--bin=flight-server",
+                    "--package=arrow-integration-testing"
+                ],
+                "filter": {
+                    "name": "flight-server",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "sourceMap": {
+                "/ext/home/fcela/src/github/sandbox/arrow_flight_tests": "/home/fcela/src/github/sandbox/arrow_flight_tests"
+                }
+        },
+        {
+            "type": "lldb",
+            "request": "launch",
+            "name": "Debug unit tests in executable 'flight-server'",
+            "cargo": {
+                "args": [
+                    "test",
+                    "--no-run",
+                    "--bin=flight-server",
+                    "--package=arrow-integration-testing"
+                ],
+                "filter": {
+                    "name": "flight-server",
+                    "kind": "bin"
+                }
+            },
+            "args": [],
+            "cwd": "${workspaceFolder}",
+            "sourceMap": {
+                "/ext/home/fcela/src": "/home/fcela/src"
+                }
+        }
+    ]
+}
