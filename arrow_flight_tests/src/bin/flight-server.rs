@@ -63,64 +63,10 @@ pub fn endpoint(ticket: &str, location_uri: impl Into<String>) -> FlightEndpoint
 }
 
 
-
-
 type Error = Box<dyn std::error::Error + Send + Sync + 'static>;
 type Result<T = (), E = Error> = std::result::Result<T, E>;
 
-/* 
-pub async fn run_scenario(host: &str, port: &str) -> Result {
-    let url = format!("http://{}:{}", host, port);
-    let conn = tonic::transport::Endpoint::new(url)?.connect().await?;
-    let mut client = FlightServiceClient::with_interceptor(conn, middleware_interceptor);
 
-    let mut descriptor = FlightDescriptor::default();
-    descriptor.set_type(DescriptorType::Cmd);
-    descriptor.cmd = b"".to_vec();
-
-    // This call is expected to fail.
-    match client
-        .get_flight_info(Request::new(descriptor.clone()))
-        .await
-    {
-        Ok(_) => return Err(Box::new(Status::internal("Expected call to fail"))),
-        Err(e) => {
-            let headers = e.metadata();
-            let middleware_header = headers.get("x-middleware");
-            let value = middleware_header.map(|v| v.to_str().unwrap()).unwrap_or("");
-
-            if value != "expected value" {
-                let msg = format!(
-                    "On failing call: Expected to receive header 'x-middleware: expected value', \
-                     but instead got: '{}'",
-                    value
-                );
-                return Err(Box::new(Status::internal(msg)));
-            }
-        }
-    }
-
-    // This call should succeed
-    descriptor.cmd = b"success".to_vec();
-    let resp = client.get_flight_info(Request::new(descriptor)).await?;
-
-    let headers = resp.metadata();
-    let middleware_header = headers.get("x-middleware");
-    let value = middleware_header.map(|v| v.to_str().unwrap()).unwrap_or("");
-
-    if value != "expected value" {
-        let msg = format!(
-            "On success call: Expected to receive header 'x-middleware: expected value', \
-            but instead got: '{}'",
-            value
-        );
-        return Err(Box::new(Status::internal(msg)));
-    }
-
-    Ok(())
-}
-
-*/
 
 #[allow(clippy::unnecessary_wraps)]
 fn middleware_interceptor(mut req: Request<()>) -> Result<Request<()>, Status> {
@@ -136,9 +82,16 @@ pub async fn flight_setup(port: &str) -> Result {
     let addr = listen_on(port).await?;
 
     let service = FlightServiceImpl {
-        server_location: format!("grpc+tcp://{}", addr),
-        ..Default::default()
+        server_location: format!("grpc+tcp://{}", addr), ..Default::default() 
     };
+
+    pyo3::prepare_freethreaded_python();
+
+    let _res : PyResult<()>= Python::with_gil(|py| {
+          let _myvar = py.eval("ans=1", None, None)?;
+          Ok(())
+    });
+
     let svc = FlightServiceServer::new(service);
 
     let server = Server::builder().add_service(svc).serve(addr);
@@ -166,6 +119,8 @@ impl FlightServiceImpl {
     fn endpoint_from_path(&self, path: &str) -> FlightEndpoint {
         endpoint(path, &self.server_location)
     }
+
+    
 }
 
 #[tonic::async_trait]
@@ -177,6 +132,9 @@ impl FlightService for FlightServiceImpl {
     type DoActionStream = TonicStream<Result<arrow_format::flight::data::Result, Status>>;
     type ListActionsStream = TonicStream<Result<ActionType, Status>>;
     type DoExchangeStream = TonicStream<Result<FlightData, Status>>;
+
+
+
 
     async fn get_schema(
         &self,
@@ -478,14 +436,27 @@ async fn save_uploaded_chunks(
 
     // Mock up of call to python
     let _res : PyResult<()> = Python::with_gil(|py| {
-        let sys = py.import("sys")?;
-        let version: String = sys.getattr("version")?.extract()?;
+        
+        //let sys = py.import("sys")?;
+        //let version: String = sys.getattr("version")?.extract()?;
 
-        let locals = [("os", py.import("os")?)].into_py_dict(py);
-        let code = "os.getenv('USER') or os.getenv('USERNAME') or 'Unknown'";
-        let user: String = py.eval(code, None, Some(&locals))?.extract()?;
+        //let locals = [("os", py.import("os")?)].into_py_dict(py);
+        //let code = "os.getenv('USER') or os.getenv('USERNAME') or 'Unknown'";
+        //let user: String = py.eval(code, None, Some(&locals))?.extract()?;
 
-        println!("Hello {}, I'm Python {}", user, version);
+        //println!("Hello {}, I'm Python {}", user, version);
+
+        /* 
+        let ans : String = py.eval("
+            try:
+                ans = ans + 1
+            except:
+                ans = 1
+            str(ans)
+        ", None, None)?.extract()?;
+        println!("and = {}", ans);
+
+        */
 
         let fun: Py<PyAny> = PyModule::from_code(
             py,
