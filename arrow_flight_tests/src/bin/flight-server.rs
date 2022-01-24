@@ -85,13 +85,6 @@ pub async fn flight_setup(port: &str) -> Result {
         server_location: format!("grpc+tcp://{}", addr), ..Default::default() 
     };
 
-    pyo3::prepare_freethreaded_python();
-
-    let _res : PyResult<()>= Python::with_gil(|py| {
-          let _myvar = py.eval("ans=1", None, None)?;
-          Ok(())
-    });
-
     let svc = FlightServiceServer::new(service);
 
     let server = Server::builder().add_service(svc).serve(addr);
@@ -119,7 +112,6 @@ impl FlightServiceImpl {
     fn endpoint_from_path(&self, path: &str) -> FlightEndpoint {
         endpoint(path, &self.server_location)
     }
-
     
 }
 
@@ -490,7 +482,27 @@ async fn main() -> Result {
     #[cfg(feature = "logging")]
     tracing_subscriber::fmt::init();
 
-    let matches = App::new("rust flight-test-integration-server")
+    println!("Starting...");
+
+    pyo3::prepare_freethreaded_python(); 
+
+    let _res : PyResult<()>= Python::with_gil(|py| {
+        println!("First eval");
+        let myvar : String = py.eval("ans=1; str(ans)", None, None)?.extract()?;
+        println!("{}", myvar);
+        println!("myvar={}", myvar);
+        Ok(())
+    });
+
+    let _res : PyResult<()>= Python::with_gil(|py| {
+        println!("Second eval");
+        let myvar : String = py.eval("ans=ans+1; str(ans)", None, None)?.extract()?;
+        println!("{}", myvar);
+        println!("myvar={}", myvar);
+        Ok(())
+    });
+
+    let matches = App::new("rust flight-server")
         .about("Integration testing server for Flight.")
         .arg(Arg::with_name("port").long("port").takes_value(true))
         .arg(

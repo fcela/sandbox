@@ -7,16 +7,16 @@
         {
             "type": "lldb",
             "request": "launch",
-            "name": "Debug unit tests in library 'arrow-integration-testing'",
+            "name": "Debug unit tests in library 'arrow-flight-tests'",
             "cargo": {
                 "args": [
                     "test",
                     "--no-run",
                     "--lib",
-                    "--package=arrow-integration-testing"
+                    "--package=arrow-flight-tests"
                 ],
                 "filter": {
-                    "name": "arrow-integration-testing",
+                    "name": "arrow-flight-tests",
                     "kind": "lib"
                 }
             },
@@ -34,7 +34,7 @@
                 "args": [
                     "build",
                     "--bin=flight-server",
-                    "--package=arrow-integration-testing"
+                    "--package=arrow-flight-tests"
                 ],
                 "filter": {
                     "name": "flight-server",
@@ -56,7 +56,7 @@
                     "test",
                     "--no-run",
                     "--bin=flight-server",
-                    "--package=arrow-integration-testing"
+                    "--package=arrow-flight-tests"
                 ],
                 "filter": {
                     "name": "flight-server",
