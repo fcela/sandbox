@@ -13,6 +13,10 @@ Every week one new data point arrives per line. The notebook re-runs the model a
 It then replays every week of 2025 to show the bands tightening and to check calibration, compares three ways of
 using a leading indicator whose future values are unknown, and ends with the current week's view for 2026.
 
+## Results
+
+[View the rendered 2025 backtest results](results/README.md), including four quarter-start charts and December totals for all 14 revenue segments.
+
 ## Files
 
 | File | What it holds |
