@@ -24,8 +24,8 @@ simulation, or a guess. The method does not care how the model was built.
    **nonconformity score**: a number that says how surprising the true
    answer was, given the model's prediction. The simplest score for
    predicting a number is the absolute error, $|Y - \text{prediction}|$.
-   Larger score, more surprising. Other scores exist; Chapter 4 uses
-   several. The choice of score matters for quality, as Chapter 3
+   Larger score, more surprising. Other scores exist and are described
+   later in this chapter. The choice of score matters for quality, as Chapter 3
    explains, but not for whether the guarantee holds.
 3. **Take a quantile of the scores to size the band.** Sort the $n$ scores.
    Pick the score at a specific rank $k$ (defined below) and call it $q$.
@@ -81,7 +81,7 @@ special. Independent draws from one fixed distribution are exchangeable,
 but exchangeability is weaker: it allows dependence, as long as the
 dependence treats all orderings alike.
 
-Under exchangeability, the new case's score is equally likely to land in
+Under exchangeability, the new case's score is equally likely to occupy
 any of the $n+1$ rank positions. (Ties need care, and can only make the
 band conservative.) So the probability that it ranks above position $k$ is
 at most $(n+1-k)/(n+1)$. With $k = \lceil (n+1)(1-\alpha) \rceil$, that
@@ -115,17 +115,92 @@ takes this point seriously.
 Exchangeability, by contrast, is load-bearing. If tomorrow's cases come
 from a different process than the calibration cases — a regime change, a
 sensor swap, a trend — the new score is no longer an even draw among the
-ranks, and the proof does not go through. Chapter 2 describes how badly
+ranks, and the proof does not go through. Chapter 7 describes how badly
 things break, and the short answer is: less badly than you might fear, but
 the meaning of the 90% changes.
+
+## The score is where the model enters
+
+The counting argument works for any score fixed before calibration. That
+freedom is useful, and it is also the main design choice. A score should be
+small for answers the model finds plausible and large for answers it finds
+surprising. Coverage does not reward a good choice with a better guarantee.
+It rewards it with a smaller set.
+
+Common choices include the following.
+
+- **Absolute residual:** $|Y-\hat\mu(X)|$. The band has constant width.
+- **Normalized residual:** $|Y-\hat\mu(X)|/\hat\sigma(X)$, where
+  $\hat\sigma(X)$ is a predicted difficulty or scale. The band widens where
+  the model expects larger errors.
+- **Signed residual:** $Y-\hat\mu(X)$. Its empirical distribution can form
+  an asymmetric predictive distribution, not only a symmetric band.
+- **Quantile score:** for predicted lower and upper quantiles
+  $\hat q_{\mathrm{lo}}(X)$ and $\hat q_{\mathrm{hi}}(X)$,
+  $\max(\hat q_{\mathrm{lo}}(X)-Y,\ Y-\hat q_{\mathrm{hi}}(X))$.
+  This is the score in conformalized quantile regression, or CQR. It is
+  negative when $Y$ lies inside the predicted quantile band and positive
+  by the distance outside when it does not. Calibration shifts both ends
+  by one amount.
+- **Classification scores:** if $\hat\pi_y(X)$ is the model probability for
+  label $y$, the least-ambiguous classifier score is $1-\hat\pi_y(X)$.
+  Adaptive prediction sets sort labels by probability and score the true
+  label by the cumulative probability down to it. Regularized variants
+  penalize including many low-probability labels. These scores produce sets
+  whose size grows on ambiguous cases.
+- **Density, rank, and difficulty scores:** a conditional density model can
+  score an answer by its estimated conditional rank, density level, or
+  predicted local difficulty. The conformal step then calibrates a quantity
+  that already varies with the input.
+
+The distinction matters throughout this reader. The score and any grouping
+of cases are frozen before calibration. Calibration estimates one pooled
+score distribution within each group. It cannot later recover information
+that the frozen score discarded. Chapter 3 prices that loss.
+
+## Conformal p-values and predictive distributions
+
+The same rank count can be reported as a **conformal p-value**. For a new
+score $s(X,Y)$ and calibration scores $s_1,\ldots,s_n$, one common form is
+
+$$p=\frac{1+\#\{i:s_i\ge s(X,Y)\}}{n+1}.$$
+
+If the new case is exchangeable with the calibration cases, this p-value is
+uniform or stochastically larger than uniform. Small values mean that the
+new score is unusually large compared with calibration. Chapter 9 uses this
+form for anomaly detection.
+
+A **conformal predictive system** reports a whole predictive distribution
+function rather than one set. In the simplest signed-residual version, the
+empirical distribution of calibration residuals is placed around the point
+prediction. More elaborate systems recalibrate a model distribution
+function. This can improve proper scores such as CRPS by repairing the
+overall shape or level of a predictive distribution. It does not by itself
+add information about which inputs are harder. That information must be in
+the wrapped model or score.
 
 ## Variants you will meet
 
 Split conformal is the simplest member of a family. Others reuse the same
-counting argument with different bookkeeping: full conformal refits the
-model for each candidate answer; cross-conformal (jackknife+, CV+) reuses
-training folds to waste less data; conformalized quantile regression uses
-a model that predicts quantiles directly and scores how far the answer
-falls outside the predicted quantile band. The guarantee in each case is
-the same kind of statement, with the same fine print. The rest of this
-reader is about that fine print.
+counting argument with different bookkeeping.
+
+- **Full conformal** refits the model for each candidate answer, including
+  that candidate in the data symmetrically. It can use data efficiently,
+  but the refitting makes it expensive.
+- **Cross-conformal, CV+, and jackknife+** reuse training folds or
+  leave-one-out fits to waste less data. Their guarantees and computational
+  costs differ in detail from split conformal.
+- **Mondrian or group-conditional conformal** calibrates separately within
+  groups fixed in advance. The guarantee then holds within each group, at
+  the cost of fewer calibration cases per group.
+- **Weighted conformal** gives calibration cases unequal weights. With the
+  correct likelihood-ratio weights it handles covariate shift. With weights
+  based on similarity or recency it targets a local or recent population,
+  and the exact guarantee depends on how those weights were chosen.
+- **Conformal risk control and Learn-then-Test** replace the covered-or-not
+  loss with a broader monotone risk, such as a false-negative rate or a
+  bounded expected loss. Chapter 9 develops those uses.
+
+The guarantee in each case is a statement about a specified average. The
+rest of this reader is about identifying that average and deciding whether
+it is the statement the problem needs.
