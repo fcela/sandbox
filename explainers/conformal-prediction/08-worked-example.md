@@ -1,45 +1,27 @@
 # 8 · The worked example: what conformal wrappers add
 
-The site's worked example is a controlled synthetic experiment, not a
-general benchmark. It uses known data-generating processes, an oracle that
-knows the truth, real libraries MAPIE and crepes, strong time-series
-conformal methods, and probabilistic baselines. Results are means over five
-seeds at target coverage 0.90. Comparisons are within each table, not across
-tables. Lower interval score and CRPS are better.
-
-The page does not state every data-generating parameter, sample length,
-split, hyperparameter, or exact definition of worst-window coverage and
-conditional gap. The numbers below are therefore reported as the site
-reports them, with discrepancies noted.
+Cotton's worked example is a controlled synthetic experiment, not a general
+benchmark: known data-generating processes, an oracle knowing the truth,
+MAPIE, crepes, strong time-series conformal methods, probabilistic baselines.
+Means over five seeds, target coverage 0.90; comparisons within tables, not
+across. Lower interval score and CRPS are better. The page omits some
+parameters, sample lengths, splits, hyperparameters, and exact definitions of
+worst-window coverage and conditional gap. Discrepancies are noted.
 
 ## Scores used
 
-**Marginal coverage** is the overall fraction covered.
+**Marginal coverage:** overall fraction covered. **Worst-window coverage:**
+lowest coverage over time-series windows, as the code defines it.
+**Conditional gap:** uneven coverage across conditions or regions; definition
+in the code, not the page.
 
-**Worst-window coverage** is the lowest coverage over windows in the
-time-series experiment, as defined by the experiment code.
-
-**Conditional gap** summarizes uneven coverage across conditions or regions.
-The exact definition is in the code rather than the page text.
-
-**Interval score**, also called Winkler score, charges interval width plus
-a penalty for misses proportional to miss distance. For a central interval
-$[l,u]$ at miscoverage level $a$,
-
-$$
-\mathrm{IS}_a(l,u;y)
-=(u-l)+\frac{2}{a}(l-y)_+ + \frac{2}{a}(y-u)_+.
-$$
-
-It is minimized in expectation by the true $a/2$ and $1-a/2$ quantiles.
-
-**CRPS**, the continuous ranked probability score, grades a full predictive
-distribution. It can be read as an integrated quantile score. Methods that
-return only an interval have no CRPS in the tables.
-
-**Log score** grades the density assigned to the realized outcome. The
-benchmark README mentions it as an axis, but the displayed tables do not
-report log-score values.
+**Interval score** (Winkler): width plus a miss penalty proportional to miss
+distance. For $[l,u]$ at miscoverage level $a$,
+$\mathrm{IS}_a(l,u;y)=(u-l)+\frac{2}{a}(l-y)_+ + \frac{2}{a}(y-u)_+$,
+minimized in expectation by the true $a/2$ and $1-a/2$ quantiles. **CRPS**
+grades a full predictive distribution (an integrated quantile score);
+interval-only methods have none. **Log score** grades density at the outcome;
+the README mentions it, the tables omit it.
 
 ## Time series under drift
 
@@ -60,44 +42,28 @@ report log-score values.
 | skaters + split conformal | 0.60 | 0.20 | 0.56 | 11.9 | — |
 | Fixed split conformal | 0.56 | 0.17 | 0.60 | 13.8 | — |
 
-The benchmark README reports a different NexCP row: marginal 0.88,
-worst-window 0.70, conditional gap 0.05, interval score 7.08. It also adds
-a static Gaussian recalibration row: 0.57, 0.18, 0.59, 13.7, CRPS 1.06.
-The site text does not explain the NexCP discrepancy.
+The README gives a different NexCP row (0.88, 0.70, 0.05, 7.08), unexplained
+in the site text, and adds static Gaussian recalibration (0.57, 0.18, 0.59,
+13.7, CRPS 1.06). MAPIE EnbPI online and MAPIE ACI report identical values;
+the page does not say whether that is implementation or duplication.
 
-MAPIE EnbPI online and MAPIE ACI have identical reported values. The page
-does not explain whether that identity follows from the implementations and
-configuration or is a reporting duplication.
-
-### Reading the drift table
-
-Fixed split conformal collapses under drift: 0.56 marginal coverage and
-0.17 worst-window coverage. ACI and conformal PID recover 0.90 marginal
-coverage with worst-window coverage 0.83 and 0.82. Adaptive wrappers help
-when the alternative is a frozen calibration window.
-
-The probabilistic baselines keep pace. EWMA-volatility Gaussian has interval
-score 6.92, slightly better than ACI and PID at 7.00, and returns a full
-distribution with CRPS 0.92. The site's skaters Gaussian forecaster has the
-best non-oracle interval score, 6.57, and CRPS 0.86 against the oracle's
-0.76. Adding normalized conformal changes its interval score to 6.58.
-Adding naive split conformal destroys it under drift: coverage 0.60 and
-interval score 11.9.
-
-Knowing the true scale does not rescue a biased mean. True scale on a biased
-mean covers 0.82 with interval score 7.02. Residual-calibrating methods can
-absorb some mean bias into width. That is useful, but it is not the same as
-estimating the mean well.
-
-No method achieves per-step conditional coverage. Even the oracle has
-worst-window coverage about 0.82. Repairs deliver marginal or long-run
-coverage, not coverage now.
+Fixed split conformal fails under drift (0.56 marginal, 0.17 worst-window);
+ACI and conformal PID recover 0.90 marginal, worst-window 0.83 and 0.82.
+Adaptive wrappers beat a frozen calibration window. Probabilistic baselines
+match them: EWMA-volatility Gaussian scores 6.92 against ACI/PID 7.00 and
+returns a distribution (CRPS 0.92); skaters Gaussian is the best non-oracle
+(6.57, CRPS 0.86 against oracle 0.76), unchanged by normalized conformal
+(6.58) and ruined by naive split conformal (0.60 coverage, 11.9). True scale
+on a biased mean covers 0.82 (7.02): residual calibration absorbs some mean
+bias into width, which is not estimating the mean well. Even the oracle's
+worst window is about 0.82. No method gives per-step conditional coverage;
+repairs give marginal or long-run coverage.
 
 ## Heteroscedastic regression
 
-The second experiment has low-variance and high-variance regions. A constant
-band should over-cover the easy region and under-cover the hard region.
-Adaptive quantile methods should flatten coverage.
+Low- and high-variance regions. A constant band should over-cover the easy
+region, under-cover the hard one; adaptive quantile methods should flatten
+coverage.
 
 | Method | Marginal | Low variance | High variance | Conditional gap | Interval score | CRPS |
 |---|---:|---:|---:|---:|---:|---:|
@@ -110,106 +76,77 @@ Adaptive quantile methods should flatten coverage.
 | MAPIE split absolute | 0.90 | 1.00 | 0.73 | 0.17 | 8.32 | — |
 | crepes standard | 0.90 | 1.00 | 0.73 | 0.17 | 8.32 | — |
 
-The README adds static Gaussian recalibration: marginal 0.90, low-variance
-1.00, high-variance 0.72, conditional gap 0.18, interval score 8.32, CRPS
-0.96.
+The README adds static Gaussian recalibration (0.90, 1.00, 0.72, 0.18, 8.32,
+CRPS 0.96). Page prose puts vanilla split's hard-region coverage at 61%; the
+table says 0.73. The 61% may be a narrower figure region; the text does not
+reconcile it. Quote the table.
 
-The page prose says vanilla split under-covers the hard region at 61%, while
-its table reports high-variance coverage 0.73 for MAPIE split and crepes
-standard. The 61% figure may refer to a narrower region in a figure, but
-the fetched page text does not reconcile it. The table values are the safer
-numbers to quote.
+MAPIE CQR (6.51) nearly matches the oracle (6.39); raw quantile gradient
+boosting without conformal scores 6.52. Adaptivity comes from quantile
+regression; conformal adds the finite-sample marginal certificate. crepes
+normalized and CPS also approach the oracle, CPS with CRPS 0.90 against 0.88.
+Vanilla split and static Gaussian recalibration tie at 8.32: both pool the
+residual shape, cover easy cases essentially always, hard cases about three
+quarters of the time.
 
-### Reading the regression table
+## What the experiment shows
 
-MAPIE CQR nearly matches the oracle interval score: 6.51 against 6.39. Raw
-quantile gradient boosting, with no conformal step, scores 6.52. The
-conditional adaptivity comes from quantile regression. Conformal adds the
-finite-sample marginal certificate.
-
-Crepes normalized and crepes CPS also approach the oracle. CPS returns a
-predictive distribution and has CRPS 0.90 against the oracle's 0.88. That
-performance comes from conditional distribution estimation, with conformal
-calibration on top.
-
-Vanilla split conformal and static Gaussian recalibration have the same
-interval score, 8.32. Both pool the residual shape. Both cover easy cases
-essentially always and hard cases only about three quarters of the time.
-
-## What the experiment does and does not show
-
-It shows a division of labour in two controlled settings:
-
-- Adaptive conformal wrappers beat frozen split conformal under drift.
-- CQR and normalized methods beat constant-width split conformal under
+- Adaptive wrappers beat frozen split conformal under drift.
+- CQR and normalized methods beat constant-width split under
   heteroscedasticity.
-- The gains track the conditional model being wrapped.
-- Raw quantile regression ties CQR on interval score.
-- Plain probabilistic models can match or beat conformal repairs while
-  returning full distributions.
-- A naive conformal wrap can damage a good adaptive forecaster under drift.
+- Gains track the wrapped conditional model; raw quantile regression ties CQR.
+- Probabilistic models can match or beat conformal repairs and return full
+  distributions.
+- A naive wrap can damage a good adaptive forecaster under drift.
 
-It does not show that conformal methods always help or always hurt. Five
-seeds and synthetic processes cannot carry that claim. The experiment's
-value is isolation: with a known oracle, one can see which part of the gain
-is certificate and which part is modelling.
+Five seeds, synthetic processes: no general verdict follows. A known oracle
+separates certificate from modelling.
 
 ## Related demonstrations
 
 ### Laplace-style scale versus split conformal
 
-Demo 17 uses a heteroscedastic series with drifting level and calm and
-turbulent volatility regimes. Both forecasters use the same rolling mean and
-the same marginal calibration level. Split conformal has constant width. The
-laplace-style forecaster uses EWMA volatility recalibrated by one scale.
-
-The site reports marginal coverage 94.4% for split conformal and 92.0% for
-the conditional-scale method, mean half-widths 2.82 and 2.50, log likelihoods
-−1.789 and −1.661, and CRPS 0.775 and 0.737. Both clear the marginal target.
-The conditional-scale band is narrower on average and scores better. At zero
-volatility contrast, the methods coincide because there is no conditional
-scale to exploit.
+Demo 17: heteroscedastic series, drifting level, calm and turbulent regimes,
+same rolling mean and marginal calibration level. Split conformal: constant
+width. Laplace-style: EWMA volatility recalibrated by one scale. Coverage
+94.4% against 92.0%, mean half-widths 2.82 against 2.50, log likelihoods
+−1.789 against −1.661, CRPS 0.775 against 0.737. Both clear the marginal
+target; the conditional-scale band is narrower and scores better. At zero
+volatility contrast they coincide.
 
 ### Price of a dumb model
 
-Demo 28 uses motorcycle crash-test data with 133 observations. A
-regressogram and a kernel-density conditional model are both conformalized
-by CQR. Both cover about 91%. The regressogram interval is about 138 grams
-wide against 103 grams for the smoother model, with CRPS 21.5 against 15.9.
-The certificate is the same. The dumber conditional model pays roughly a
-quarter more width and about 35% worse CRPS in that demonstration.
+Demo 28: motorcycle crash-test data, 133 observations, regressogram and
+kernel-density conditional model both conformalized by CQR, both covering
+about 91%. Widths about 138 against 103 grams, CRPS 21.5 against 15.9. Same
+certificate; the weaker conditional model pays roughly a quarter more width
+and about 35% worse CRPS.
 
 ### Coverage-score plane
 
-Demo 13 plots coverage error against log-score regret for a heteroscedastic
-Gaussian process. Conformalizing a fixed constant-spread model moves
-horizontally to calibrated coverage. Conditioning on the true scale moves
-vertically toward the oracle. The numerical check computes single-shape
-regret and $I(R;X)$ independently and finds agreement to four decimals in
-the demonstration. With skewed residuals, the absolute interval pays an
-extra symmetrization penalty.
+Demo 13: coverage error against log-score regret, heteroscedastic Gaussian
+process. Conformalizing a constant-spread model moves horizontally to
+calibrated coverage; conditioning on true scale moves vertically toward the
+oracle. Single-shape regret and $I(R;X)$, computed independently, agree to
+four decimals. Skewed residuals add a symmetrization penalty to the absolute
+interval.
 
 ## Audit recipe
-
-The site's recipes page gives a practical audit pattern:
 
 1. Hold out calibration data disjoint from training.
 2. Choose the score before calibration.
 3. Compute the conformal rank threshold.
-4. State the averaging domain of the guarantee.
-5. Test whether conformal rank or residual depends on features, groups,
-   recent past, or regime.
-6. If dependence is present, fix the conditional model, score, or grouping
-   upstream. Changing $\alpha$ or the quantile does not remove unevenness.
+4. State the guarantee's averaging domain.
+5. Test whether rank or residual depends on features, groups, recent past, or
+   regime.
+6. If it does, fix the conditional model, score, or grouping upstream.
+   Changing $\alpha$ or the quantile does not remove unevenness.
 
-The recipes page names MAPIE, crepes, puncc, TorchCP, scikit-learn, and
-hand-rolled implementations as likely to produce valid marginal coverage
-when used correctly. The common failure is interpretation: expecting
-sharpening, treating coverage as a quality metric, calibrating on training
-residuals, or reading the guarantee conditionally.
-
-It also describes a `conformalguide` package with a coverage-dependence
-test based on distance covariance. A non-significant result means dependence
-was not detected at the test's power. It does not prove conditional
-coverage. A significant result identifies unevenness and, with per-feature
-diagnostics, can point to the variables driving it.
+MAPIE, crepes, puncc, TorchCP, scikit-learn, and hand-rolled implementations
+should give valid marginal coverage used correctly. Common failures are
+interpretive: expecting sharpening, treating coverage as quality, calibrating
+on training residuals, reading the guarantee conditionally. The
+`conformalguide` package tests coverage dependence by distance covariance:
+non-significant means undetected at the test's power, not conditional
+coverage; significant identifies unevenness, and per-feature diagnostics can
+locate the driving variables.

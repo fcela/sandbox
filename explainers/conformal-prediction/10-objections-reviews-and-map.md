@@ -1,172 +1,134 @@
 # 10 · Objections, reviews, the map, and references
 
-This chapter collects the site's FAQ, critical reviews, field map, literature
-guide, and contribution notes. The reviews are attributed to the site. They
-are critical readings and reruns, not settled verdicts on the reviewed
-papers.
+Reviews are Cotton's critical readings and reruns, not settled verdicts.
 
-## FAQ, restated plainly
+## FAQ
 
 ### What is conformal prediction best for?
 
-Problems where coverage, containment, recall, false-alarm control, or a
-bounded set-valued error is the objective. Chapter 9 gives the families.
-The site's author does not claim to be the authority on every application
-and invites corrections and practitioner nominations through GitHub issues
-and pull requests.
+Coverage, containment, recall, false-alarm control, bounded set-valued error
+(Chapter 9). Cotton invites corrections and practitioner nominations via GitHub.
 
 ### Can conformal prediction improve my uncertainty quantification?
 
-Split conformal changes a set. It does not improve an accompanying density,
-log score, or CRPS. Conformal predictive systems and calibrators return a
-cumulative distribution and can improve proper scores when they estimate a
-better conditional law. At a frozen score and stratification, the
-information $I(R;X)$ discarded by pooling cannot be recovered by
-re-levelling.
+Split conformal changes a set, not an accompanying density, log score, or
+CRPS. Conformal predictive systems and calibrators return a distribution and
+can improve proper scores by estimating a better conditional law. At a frozen
+score and stratification, pooling discards $I(R;X)$; re-levelling cannot
+recover it.
 
 ### My conformal predictive system or CQR intervals look excellent. Is that a problem?
 
-No. CQR can produce excellent intervals because quantile regression estimates
-conditional quantiles. A conformal predictive system can produce a good
-distribution because it estimates a conditional law. Conformal calibration
-then certifies coverage. Discrimination comes from the conditional model;
-calibration and the certificate come from the conformal step.
+No. Quantile regression estimates conditional quantiles; a predictive system
+estimates a conditional law. Calibration certifies coverage. Discrimination: conditional model. Certificate: conformal step.
 
 ### Can I get conditional coverage?
 
-Exact distribution-free conditional coverage at every input in finite
-samples requires trivial width. Approximate conditional coverage is
-attainable with CQR, normalized scores, Mondrian groups, pivotal quantities,
-optimal-transport constructions, and localized weighting. Subgroup
-guarantees cost width or sample size. Measure conditional coverage by group
-and regime rather than assuming it.
+Exact distribution-free conditional coverage at every input, finite samples:
+trivial width only. Approximate: CQR, normalized scores, Mondrian groups,
+pivotal quantities, optimal-transport constructions, localized weighting.
+Subgroup guarantees cost width or sample size. Measure coverage by group and
+regime; do not assume it.
 
 ### Is the guarantee really distribution-free?
 
-The counting identity is distribution-free. The probability statement needs
-exchangeability or a replacement assumption. Realized coverage after one
-calibration draw also varies; the Beta law for that variation needs
-independent scores, not exchangeability alone. Dependence changes the fan
-and can change mean coverage under time-series assumptions.
+The counting identity is. The probability statement needs exchangeability or
+a replacement assumption. Realized coverage varies by calibration draw; its
+Beta law needs independent scores, not exchangeability alone. Dependence
+changes the fan and can change mean coverage in time series.
 
 ### Should options or finance use conformal intervals?
 
-An option price depends on the tail integral of a distribution, not only on
-whether outcomes fall inside a central interval. Two distributions can share
-the same 90% interval and imply option prices orders of magnitude apart.
-Use a risk-neutral density, for example through Breeden–Litzenberger, or a
-conditional density scored by a proper rule. Conformal calibration can wrap
-that model when a coverage certificate is also required.
+Option prices depend on a distribution's tail integral, not on outcomes
+falling inside a central interval; distributions sharing a 90% interval can
+imply prices orders of magnitude apart. Use a risk-neutral density
+(Breeden–Litzenberger) or a conditional density under a proper score, wrapped
+conformal only if a coverage certificate is also required.
 
 ### What happens in time series?
 
-Stationary dependence costs a small coverage tax of order $\tau/n$ plus a
-mixing term. Drift breaks fixed split conformal and calls for adaptive
-methods with long-run guarantees. Sharpness still pays the rent
-$I(S_0;\text{past})$ when the score ignores the recent past. Chapter 7
-separates those statements.
+Stationary dependence: coverage tax of order $\tau/n$ plus a mixing term.
+Drift breaks fixed split conformal; adaptive methods give long-run guarantees.
+A score ignoring the recent past pays $I(S_0;\text{past})$ in sharpness
+(Chapter 7).
 
 ### Is there an analogue outside statistics?
 
-Homogenization in partial differential equations averages a fast unobserved
-variable to obtain an effective equation. The corrector that solves the
-cell problem also measures fluctuations around the average. Conformal
-pooling similarly averages over an unobserved state and certifies the
-average. It stops before using the corrector-like structure to model the
-conditional law. Two processes can share marginal intervals while conditional
-coverage ranges from about 57% to 100% in the site's two-worlds example.
+Homogenization: averaging a fast unobserved variable gives an effective
+equation; the corrector solving the cell problem measures fluctuations around
+the average. Conformal pooling averages over an unobserved state and
+certifies the average, without using corrector-like structure to model the
+conditional law. Identical marginal intervals can hide conditional coverage
+from about 57% to 100% (two-worlds example).
 
 ### How do I get better forecasts?
 
-Model the conditional distribution. Use heteroscedastic, quantile, mixture,
-or flow models as the problem requires. Recalibrate against a proper score.
-Then conformalize if a marginal certificate is needed. For time series, the
-site points to t-GARCH, online transform ensembles such as laplace, and
-Bayesian forecasting tools, with the caveats in Chapter 4.
+Model the conditional distribution — heteroscedastic, quantile, mixture, or
+flow models, recalibrated under a proper score — then conformalize if a
+marginal certificate is needed. Time series: t-GARCH, online transform
+ensembles such as laplace, Bayesian forecasting tools (Chapter 4 caveats).
 
 ### Is the choice really “whether” versus “where”?
 
-It is a cartoon with a bridge. Mondrian conformal and Vovk's predictive
-systems cross part of the distance by conditioning on groups or shrinking
-cells. Other routes condition through scores or local weights. The burden of
-proof remains: state the averaging domain and measure conditional
+A simplification with intermediate options: Mondrian conformal and Vovk's
+predictive systems condition on groups or shrinking cells; scores and local
+weights condition other ways. State the averaging domain; measure conditional
 performance.
 
 ### Who is the author?
 
-Peter Cotton, associated with the skaters and microprediction projects. The
-site states that he is newer to conformal prediction than to time-series
-forecasting and that readers should weigh advice accordingly.
+Peter Cotton (skaters, microprediction). Newer to conformal prediction than
+to time-series forecasting, by his own account; weigh advice accordingly.
 
 ## The map of the field
 
-The site's map has four regions and a wall.
+Four regions, one wall. Left half, **coverage currency**: top relaxes
+assumptions (dependence, shift, feedback, online control); bottom refines the
+certificate (sharper laws, broader losses, group-conditional targets, smaller
+sets). Neither moves the forecast; re-levelling adds no conditional
+information. Right half, **sharpness currency**: top measures what marginal
+calibration leaves behind (information gap, conditional diagnostics); bottom
+is the wrapped model — conditional distribution estimation, quantile
+regression, volatility models, proper scores.
 
-The left half spends **coverage currency**. The top relaxes assumptions:
-dependence, shift, feedback, and online control. The bottom refines the
-certificate: sharper laws, broader losses, group-conditional targets, and
-smaller sets. None of these moves the forecast itself. Re-levelling cannot
-add conditional information.
+The wall is the rank $\sigma$-algebra: distribution-free procedures are
+functions of ranks. Conditional coverage and sharpness live in the
+concomitants, the inputs accompanying order statistics, which pooling
+discards. Localized and group-conditional methods spend some input information
+inside the wrapper, closest to the wall.
 
-The right half spends **sharpness currency**. The top measures what marginal
-calibration leaves behind, including the information gap and conditional
-diagnostics. The bottom belongs to the wrapped model: conditional
-distribution estimation, quantile regression, volatility models, and proper
-scores.
-
-The wall is the rank $\sigma$-algebra. Distribution-free procedures are
-functions of ranks. Conditional coverage and sharpness information live in
-the concomitants: the input values that accompany order statistics. Pooling
-discards those concomitants by construction. Localized and group-conditional
-methods spend some input information inside the wrapper and sit closest to
-the wall.
-
-Placement inside a region is alphabetical or otherwise not meaningful. The
-region is the claim. Dashed markers denote open problems. Corrections and
-nominations are invited.
-
-The connections page presents the same material as a selective graph. Edge
-types distinguish building on or pricing a result, two readings of one
-object, dual mechanisms, and gaps where a connection does not yet exist.
-The wide view is the map. Interactive node text is part of the site
-experience; this reader covers the underlying topics in Chapters 3 to 7.
+Placement within a region is alphabetical or meaningless; the region is the
+claim. Dashed: open problems. Corrections invited. The connections page is
+the same material as a selective graph (edges: building on or pricing, two
+readings of one object, dual mechanisms, missing connections); Chapters 3 to
+7 cover its node topics.
 
 ## Authority and expertise
 
-The authority page argues that expertise in applying conformal prediction is
-mostly expertise in knowing when modelling has finished and residuals
-satisfy the assumptions, exchangeability above all. That is expertise in
-conditional prediction and the domain. The certification step itself is
-counting.
-
-Claims should be checked by logic, demonstrations, and proofs rather than by
-authority. Some site work is under submission. Waiting for peer review is a
-valid choice, but it can create a self-imposed information gap when proofs
-and runnable demonstrations are already available.
+Applying conformal prediction well is mostly knowing when modelling has
+finished and residuals meet the assumptions, exchangeability above all:
+conditional-prediction and domain expertise. Certification is counting. Check claims by logic, demonstrations, proofs. Some site work is under
+submission; waiting for peer review wastes available proofs and runnable
+demonstrations.
 
 ## Posts
 
-The posts page summarizes four July–August 2026 pieces:
+Four July–August 2026 pieces:
 
-- **Mind the gap:** the information gap, Holloway Gambit, five readings, and
-  the log-optimal adversary.
-- **Negative association is not enough:** a correction showing that negative
-  association does not guarantee per-level fan tightness, with
-  counterexamples; the summed-over-levels result stands.
+- **Mind the gap:** information gap, Holloway Gambit, five readings,
+  log-optimal adversary (Chapter 3).
+- **Negative association is not enough:** no per-level fan tightness from
+  negative association, counterexamples given; summed-over-levels result
+  stands (Chapter 5).
 - **A century of balanced walks:** Steinitz balancing, Riemann and Lévy
-  rearrangement, Tijdeman's chairman problem, Welling herding, and conformal
-  residuals as ledger balancing.
+  rearrangement, Tijdeman's chairman problem, Welling herding, residuals as
+  ledger balancing (Chapter 6).
 - **Small-sample comfort:** Beta-law realized coverage under independence,
-  its conjectured generality, the average-over-levels proof, and a
-  demonstration.
+  conjectured generality, average-over-levels proof, demonstration (Chapter 2).
 
-Chapter 3 covers the first, Chapter 5 the second, Chapter 6 the third, and
-Chapter 2 the fourth. External LinkedIn texts are linked from the site but
-are not reproduced here.
+LinkedIn texts are linked, not reproduced.
 
 ## Other sites and further reading
-
-The blogs page points to:
 
 - Ben Recht's *arg min* skepticism on conformal prediction;
 - Christoph Molnar's *Mindful Modeler* and *Introduction to Conformal
@@ -182,178 +144,131 @@ The blogs page points to:
 - Valeriy Manokhin's Awesome Conformal Prediction list;
 - Vovk working papers at alrw.net.
 
-These are starting points with different stances. They should not be read as
-endorsement of every claim in each source.
+Different stances; listing is not endorsement.
 
 ## Critical reviews
 
 ### Conformal correlation does not measure confusion
 
-Perlo and co-authors use Pearson correlation between binary set-membership
-indicators as a “conformal correlation matrix” and read it as class
-confusion. The site's review argues that the statistic is descriptive
-co-membership. It discards true labels and rankings, is driven by inclusion
-rates and set size, cannot identify directional confusion, and cannot
-contain superset confusion.
+Perlo and co-authors read Pearson correlation between binary set-membership
+indicators, a “conformal correlation matrix”, as class confusion. It is
+descriptive co-membership: true labels and rankings discarded, driven by
+inclusion rates and set size, no directional confusion, no superset
+confusion.
 
-Eight counterexamples carry the argument. Randomized APS can produce the
-same matrix for opposite confusions. Perfect and perfectly wrong classifiers
-can share sets with off-diagonal correlation $-1/2$. Zero correlation can
-coexist with 99% directional confusion. Perfect correlation can arise from
-one-in-a-million co-occurrence. Difficulty alone can make every pair
-correlate at $+0.25$ for a perfect classifier. Pooling clients with
-correlations near $\pm0.64$ can give zero. Never-confused pairs still receive
-entries determined by inclusion rates. Rare labels can move an entry from
-$1$ to about $-1/(n-1)$ with one occurrence.
+Eight counterexamples: randomized APS, same matrix for opposite confusions;
+perfect and perfectly wrong classifiers sharing sets, off-diagonal correlation
+$-1/2$; zero correlation with 99% directional confusion; perfect correlation
+from one-in-a-million co-occurrence; difficulty alone giving every pair
+$+0.25$ for a perfect classifier; clients near $\pm0.64$ pooling to zero;
+never-confused pairs with entries set by inclusion rates; a rare label moving
+an entry from $1$ to about $-1/(n-1)$ in one occurrence.
 
-The certificate is one scalar, $P(z_Y=1)$ for the true label. It does not
-certify matrix entries, client-level coverage, or semantic confusion. Ten
-clients with nine at 100% coverage and one at 0% pool to 90%. Federated
-non-identical clients therefore need client-level reporting.
-
-Inclusion rates impose a floor. Never-sharing labels $i$ and $j$ have
-correlation $-\sqrt{p_ip_j/((1-p_i)(1-p_j))}$. At inclusion rate 0.30, the
-floor is about $-0.43$. Entries are not on a common scale across pairs.
-
-The fair replacements depend on data available. With labels, soft confusion
-$E[p_b\mid y=a]$ is directional and threshold-free. Without labels, mean
-pairwise products $E[p_ip_j]$ use probabilities. With sets, report
-co-membership as co-membership, together with inclusion rates and set sizes,
-or use coverage confusion stratified by true label.
+The certificate is one scalar, $P(z_Y=1)$: no matrix entries, client-level
+coverage, or semantic confusion. Nine clients at 100% and one at 0% pool to
+90%; federated non-identical clients need client-level reporting.
+Never-sharing labels $i,j$ have correlation
+$-\sqrt{p_ip_j/((1-p_i)(1-p_j))}$, about $-0.43$ at inclusion rate 0.30, so
+entries share no common scale. Replacements: soft confusion
+$E[p_b\mid y=a]$ with labels; $E[p_ip_j]$ without; co-membership reported as
+co-membership with inclusion rates and set sizes, or coverage confusion by
+true label.
 
 ### Forecasting RNN intervals and the Bonferroni index
 
-Stankevičiūtė, Alaa, and van der Schaar forecast $H$ steps with an LSTM and
-calibrate per-horizon absolute residuals with a Bonferroni correction for
-joint coverage. The site review separates the theorem from the experiments.
+Stankevičiūtė, Alaa, and van der Schaar: LSTM, $H$-step forecasts, per-horizon
+absolute residuals, Bonferroni correction for joint coverage. Known problems:
+vacuous quantiles when $\alpha/T\le1/(N+1)$, infinite-quantile handling,
+inefficiency against copula or trajectory methods. Cotton adds mismatched
+grading — baselines calibrated per horizon, graded jointly; conformal widened
+for joint coverage. Ten independent 90% intervals cover jointly about 35%.
 
-Prior objections already noted vacuous Bonferroni quantiles when
-$\alpha/T\le1/(N+1)$, implementation handling of the infinite quantile, and
-inefficiency relative to copula or trajectory methods. The review adds a
-comparison flaw: baselines were calibrated per horizon and graded jointly,
-while the conformal method was widened for joint coverage. Ten independent
-90% intervals have joint coverage about 35%.
+COVID cell, $m=100$ calibration sequences, $H=50$, $\alpha=0.1$: Bonferroni
+index $\lceil101\times0.998\rceil=101>m$, quantile infinite. Capping the level
+at one substitutes the largest calibration residual; reported width and joint
+coverage carry no stated guarantee there. MIMIC and EEG indices exist, and
+the guarantee holds there.
 
-For COVID data with $m=100$ calibration sequences, horizon $H=50$, and
-$\alpha=0.1$, the Bonferroni index is
-$\lceil101\times0.998\rceil=101>m$. The conformal quantile is infinite.
-Code that caps the level at one uses the largest calibration residual. The
-reported finite width and joint coverage therefore do not carry the stated
-guarantee in that cell. MIMIC and EEG indices exist, so the guarantee is
-real there.
-
-A reconstruction on UKHSA specimen-date data gives interval scores of 3437
-for Bonferroni conformal, 394 for uncorrected conformal, 238 for MQ-RNN, and
-312 for DP-RNN, with widths 577, 185, 107, and 72. A FRED daily comparison
-against laplace at horizon 10 reports laplace better on 70% of 569 series at
-$a=0.01$ and 83% at $a=0.1$, by median interval-score ratio.
-
-What survives is the theorem when the index exists and sequences are
-exchangeable across sequences. Constant width does not adapt to input.
-Baseline inferiority does not follow from mismatched joint grading.
+UKHSA specimen-date reconstruction, interval scores: Bonferroni conformal
+3437, uncorrected conformal 394, MQ-RNN 238, DP-RNN 312; widths 577, 185, 107,
+72. FRED daily, horizon 10: laplace better on 70% of 569 series at $a=0.01$,
+83% at $a=0.1$, median interval-score ratio. The theorem survives where the
+index exists and sequences are exchangeable. Constant width ignores input.
+Baseline inferiority does not follow from mismatched grading.
 
 ### Relational conformal prediction and the missing step
 
-Cini and co-authors train a graph neural network on residuals from related
-series and output residual quantiles. The site review argues that the method
-does not conformalize those quantiles on held-out data. Its proposition
-bounds coverage by one minus $\alpha$ minus a total-variation distance
-between fitted and true residual laws. That is close to a definition, not a
+Cini and co-authors train a graph neural network on related-series residuals
+and output residual quantiles, never conformalized on held-out data. Their
+bound — coverage at least one minus $\alpha$ minus a total-variation distance
+between fitted and true residual laws — is near a definition, not a
 finite-sample guarantee.
 
-Synthetic diffusion and METR-LA lookup experiments suggest much of the gain
-is predictable residual structure: sensor identity, hour, speed state, and
-centre shift. A lookup table using sensor, hour, weekend, and speed bins
-reaches about 85% of the distance from pooled split conformal to the
-relational method on METR-LA. Sensor and hour alone reach about 74%.
+Much of the gain is predictable residual structure (sensor, hour, speed
+state, centre shift) in synthetic diffusion and METR-LA lookup experiments. A
+sensor/hour/weekend/speed-bin lookup reaches about 85% of the distance from
+pooled split conformal to the relational method on METR-LA; sensor and hour
+alone about 74%. METR-LA interval scores: pooled split 46.4, sensor-plus-hour
+lookup 29.8, selected lookup 27.1, CoRNN 30.0, CoRel 23.8. Laplace variants
+hit nominal coverage at 52.4 (own history) and 49.9 (residuals). Pooled split
+coverage runs about 78% to 98% across sensors.
 
-Reported METR-LA interval scores include 46.4 for pooled split conformal,
-29.8 for sensor-plus-hour lookup, 27.1 for a selected lookup table, 30.0
-for CoRNN, and 23.8 for CoRel. Laplace variants achieve nominal coverage
-with worse interval scores, 52.4 using own history and 49.9 using residuals.
-Pooled split coverage varies across sensors from about 78% to 98%.
-
-The engineering may be useful. A learned sparse graph over related series is
-sensible, and training is fast. The name and guarantee do not survive
-without a held-out conformal step. Demo 36 shows that adding that step costs
-a few percent in interval score in a coupled-series simulation and repairs
-coverage toward target.
+The sparse graph is sensible, training fast. Name and guarantee fail without
+a held-out conformal step; Demo 36 adds it for a few percent of interval score
+in a coupled-series simulation, coverage repaired toward target.
 
 ### Adaptive logging: context mix, not endogeneity alone
 
-Qiao and co-authors study online conformal sets when sets drive actions and
-only the chosen action's outcome is observed. They attribute failure to
-endogeneity: actions shifting outcome laws. Inverse-propensity weighting
-corrects the online update.
+Qiao and co-authors: online sets drive actions, only the chosen action's
+outcome observed, failure attributed to endogeneity (actions shifting outcome
+laws), corrected by inverse-propensity weighting. Cotton's rerun: context mix
+is operative. The gap persists with action effects zero, vanishes under a
+context-blind logger, closes under per-context-action calibration without
+propensities. Worst gaps: plain ACI about 0.23–0.25, propensity-weighted
+0.015–0.017, per-cell 0.009–0.012, context-blind about 0.002 throughout.
 
-The site rerun argues that context mix is the operative quantity. The gap
-remains when action effects are set to zero, disappears when the logger is
-context-blind, and closes with per-context-action calibration without
-propensities. In reported simulations, plain ACI worst gaps are about 0.23
-to 0.25, propensity-weighted ACI about 0.015 to 0.017, and per-cell ACI
-about 0.009 to 0.012. With a context-blind logger, all gaps are about 0.002.
-
-Weighted intervals can also be degenerate. Reported whole-line rounds are
-58% for mean shift, 69% for variance shift, and 23% for a continuous-context
-case, with played coverage well above target. Set-quality figures that omit
-degenerate rounds overstate sharpness.
-
-Weighted methods remain natural with many contexts and known propensities.
-The review's point is narrower: benchmarks with few discrete contexts do not
-separate endogeneity from context-mix shift, and degenerate intervals must
-be reported.
+Weighted intervals are often degenerate: whole-line rounds 58% (mean shift),
+69% (variance shift), 23% (continuous context), coverage well above target.
+Omitting those rounds overstates sharpness. Weighting remains natural with
+many contexts and known propensities; few-context benchmarks cannot separate
+endogeneity from context-mix shift. Report degenerate intervals.
 
 ### Mean set size is not certified uncertainty
 
-Ye and co-authors use mean conformal set size at nominal 90% as an LLM
-uncertainty measure, averaging LAC and APS scores. The site review argues
-that mean set size is the sum of inclusion rates. The certificate controls
-the true-label term. Other labels' inclusion depends on score choice, logit
-scale, temperature, and overshoot beyond nominal coverage.
+Ye and co-authors average LAC and APS mean set size at nominal 90% as an LLM
+uncertainty measure. Mean set size sums inclusion rates; the certificate
+controls only the true-label term. Other inclusions depend on score, logit
+scale, temperature, overshoot. Identical sets, accuracy 90% in one model and
+5% in another: set size cannot separate them. Realized coverage: LAC about
+88.5–94.5%, APS 97.6–99.7% on several tasks; larger APS sets partly buy excess
+coverage.
 
-Identical prediction sets can have accuracy 90% for one model and 5% for
-another in a constructed example. No function of set size alone separates
-them. Realized coverage also differs by score: reported LAC coverage ranges
-about 88.5% to 94.5%, while APS reaches 97.6% to 99.7% on several tasks.
-Larger APS sets partly buy excess coverage.
-
-Rankings by LAC and APS disagree. Kendall correlations across tasks range
-about 0.58 to 0.88 in the rerun. Averaging creates a third ordering rather
-than removing score dependence. Headline examples in which a more accurate
-model has larger sets hold for one score only in two of four cases, for both
-scores in one, and for neither in one, using released logits.
-
-At fixed score and matched realized coverage, mean set size can order model
-quality. It is not a certified, separate uncertainty axis.
+LAC and APS rankings disagree (Kendall about 0.58–0.88 across tasks, rerun);
+averaging makes a third ordering. More-accurate-model-larger-sets holds for
+one score in two of four headline cases, both in one, neither in one
+(released logits). Fixed score, matched realized coverage: set size can order
+quality. Not a certified uncertainty axis.
 
 ### Certified uncertainty bounds relabel set size
 
-Karimi and Samavi bound a per-input uncertainty quantity from conformal set
-size. The site review argues that the bounds have width at most $2/(n+1)$
-and are essentially a relabelling of set size. With $K=10$ classes,
-$\delta=0.1$, and $n=1000$, a singleton set gives uncertainty about 0.109
-and a full set about 0.919.
-
-A two-group example shows the failure. Group A, 75% of cases, has conditional
-coverage 100%. Group B, 25%, has conditional coverage 65%. Marginal coverage
-is 91.25%. Both groups receive singleton sets and the same certified bounds,
-about $[0.1080,0.1090]$. Actual uncertainty values are about 0.010 and
-0.3565, outside the bounds.
-
-Set size can be a useful ordinal heuristic. The guarantee remains one scalar
-average. Group-conditional coverage requires Mondrian or related methods and
-still averages within groups.
+Karimi and Samavi bound per-input uncertainty from set size; bound width at
+most $2/(n+1)$. $K=10$, $\delta=0.1$, $n=1000$: singleton about 0.109, full
+set about 0.919. Counterexample: group A (75%, conditional coverage 100%) and
+B (25%, 65%), marginal 91.25%, both singleton sets with bounds about
+$[0.1080,0.1090]$; actual values about 0.010 and 0.3565, outside. Set size is
+an ordinal heuristic at best. One scalar average is the guarantee;
+group-conditional coverage needs Mondrian-type methods and still averages
+within groups.
 
 ## Literature guide
 
-The literature page filters for careful methodology, foundations, and precise
-guarantees. It omits work whose main pitch is forecast improvement or
-reliable uncertainty without the marginal caveat. Sections cover surveys and
-books, origins, validity and limits, game theory and e-values, regression,
-conditional methods, risk control, causal inference, survival analysis,
-language models, and applications. It also links 48 alrw.net working papers.
+Filtered for methodology, foundations, precise guarantees; forecast-
+improvement pitches without the marginal caveat are omitted. Sections: surveys and books, origins, validity and limits,
+game theory and e-values, regression, conditional methods, risk control,
+causal inference, survival analysis, language models, applications. 48
+alrw.net working papers linked.
 
-Key starting points are:
+Key starting points:
 
 - Angelopoulos and Bates, “Conformal prediction: a gentle introduction.”
 - Shafer and Vovk's tutorial on conformal prediction.
@@ -367,29 +282,21 @@ Key starting points are:
   inference under covariate shift.
 - Angelopoulos and co-authors on conformal risk control and Learn-then-Test.
 
-The full bibliography is linked from the site as
-`papers/marginally-useful/references.bib`. This reader does not reproduce
-every bibliography entry. It covers the substantive claims and names the
-papers that carry them.
+Full bibliography at `papers/marginally-useful/references.bib`, linked from
+the site.
 
 ## Contributions and open qualifications
 
-The site invites pull requests and issues for demonstrations, papers,
-insights, pushback, and practitioner nominations. Open issues at the time
-of reading included qualifications that matter for interpretation:
+Pull requests and issues invited. Open issues when read:
 
-- accepted and deferred cases need separate error reporting;
-- the Beta realized-coverage law needs independence, not exchangeability
-  alone;
-- safety coverage must distinguish pointwise from whole-horizon;
-- all-subgroup variable-width claims need care;
-- two-worlds pooling limits need precise statement;
-- time-series fan statements must distinguish stationary averages from
-  next-step coverage.
+- separate error reporting for accepted and deferred cases;
+- Beta realized-coverage law needs independence, not exchangeability alone;
+- safety coverage: pointwise versus whole-horizon;
+- care with all-subgroup variable-width claims;
+- precise two-worlds pooling limits;
+- time-series fan statements: stationary averages versus next-step coverage.
 
-An open issue is a qualification to check, not proof that the corresponding
-claim is false. Counts of open pull requests and issues change and are not
-stated as current here.
+Open issues are qualifications to check, not refutations; counts change.
 
 ## Site-coverage checklist
 
@@ -423,9 +330,8 @@ stated as current here.
 | Literature page and key references | This chapter and references below |
 | Redirect stubs for notes, theory, patterns, herding, exchangeability time series | Their target topics above |
 
-Unlinked draft, status, and submission files in the site repository are not
-treated as site material. Interactive graph node text and external LinkedIn
-post bodies are summarized by topic rather than reproduced.
+Unlinked draft, status, and submission files are not site material.
+Interactive graph node text and LinkedIn post bodies are summarized by topic.
 
 ## References
 
