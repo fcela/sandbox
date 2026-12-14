@@ -1,0 +1,30 @@
+#!/bin/sh
+# Start the onceover-remote MCP server built for this computer.
+#
+# The plugin carries one binary per platform, in a folder named after its
+# Rust target. This script picks the right one. The desktop app runs it with
+# `sh`, so it works even if unzipping lost the executable bits.
+dir=$(cd "$(dirname "$0")" && pwd)
+case "$(uname -s)-$(uname -m)" in
+    Darwin-arm64) target=aarch64-apple-darwin ;;
+    Darwin-x86_64) target=x86_64-apple-darwin ;;
+    Linux-x86_64) target=x86_64-unknown-linux-musl ;;
+    Linux-aarch64 | Linux-arm64) target=aarch64-unknown-linux-musl ;;
+    *)
+        echo "onceover-remote: no build for $(uname -s) $(uname -m)" >&2
+        exit 1
+        ;;
+esac
+bin="$dir/$target/onceover-remote-mcp"
+if [ ! -f "$bin" ]; then
+    echo "onceover-remote: $bin is missing from the plugin" >&2
+    exit 1
+fi
+[ -x "$bin" ] || chmod +x "$bin"
+if [ "$(uname -s)" = Darwin ]; then
+    # A file downloaded through a browser carries a quarantine mark, and
+    # macOS refuses to start an unsigned program that has one. Clear the
+    # mark on this one binary only.
+    xattr -d com.apple.quarantine "$bin" 2>/dev/null || true
+fi
+exec "$bin" "$@"

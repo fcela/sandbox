@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "onceover-remote": {
+      "command": "sh",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/server/run"]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+name: plugin-example
+
+on:
+  push:
+    branches: [main]
+    paths: ["claude-plugin-example/**", ".github/workflows/plugin-example.yml"]
+  pull_request:
+    paths: ["claude-plugin-example/**", ".github/workflows/plugin-example.yml"]
+
+defaults:
+  run:
+    working-directory: claude-plugin-example
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: claude-plugin-example
+      - run: cargo test --release --locked --workspace
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin,x86_64-unknown-linux-musl,aarch64-unknown-linux-musl
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: claude-plugin-example
+      - run: pip install ziglang && cargo install cargo-zigbuild --locked
+      - run: |
+          ln -s "$(python3 -c 'import ziglang, os; print(os.path.join(os.path.dirname(ziglang.__file__), "zig"))')" ~/.cargo/bin/zig
+          scripts/package-plugin.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: onceover-remote-plugin
+          path: claude-plugin-example/dist/onceover-remote.plugin

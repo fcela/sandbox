@@ -1,0 +1,12 @@
+{
+  "name": "onceover-remote",
+  "version": "0.1.0",
+  "description": "Send large tables (Parquet, CSV, Arrow) from your computer to a remote analysis service and get back a short brief of what is in them: data quality problems, relations between columns, drift and anomalies. The rows never enter the conversation.",
+  "author": {
+    "name": "fcela"
+  },
+  "homepage": "https://github.com/fcela/sandbox/tree/main/claude-plugin-example",
+  "repository": "https://github.com/fcela/sandbox",
+  "license": "MIT",
+  "keywords": ["data", "profiling", "parquet", "csv", "arrow", "data-quality"]
+}

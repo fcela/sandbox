@@ -1,0 +1,23 @@
+[package]
+name = "onceover-remote-bench"
+description = "Synthetic data generator and transfer benchmark for onceover-remote"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "onceover-remote-bench"
+path = "src/main.rs"
+
+[dependencies]
+onceover-remote-client = { workspace = true }
+onceover-remote-protocol = { workspace = true }
+onceover-remote-server = { workspace = true }
+arrow = { workspace = true }
+parquet = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }

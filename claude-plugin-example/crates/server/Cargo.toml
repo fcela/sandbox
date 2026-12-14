@@ -1,0 +1,31 @@
+[package]
+name = "onceover-remote-server"
+description = "Arrow Flight service that receives large tables and profiles them with onceover"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "onceover-remote-server"
+path = "src/main.rs"
+
+[dependencies]
+onceover-remote-protocol = { workspace = true }
+arrow = { workspace = true }
+arrow-flight = { workspace = true }
+tonic = { workspace = true }
+onceover = { workspace = true }
+onceover-report = { workspace = true }
+polars = { workspace = true }
+polars-arrow = { workspace = true }
+tokio = { workspace = true }
+tokio-stream = { workspace = true }
+futures = { workspace = true }
+bytes = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+clap = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
