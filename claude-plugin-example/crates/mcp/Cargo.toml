@@ -1,0 +1,30 @@
+[package]
+name = "onceover-remote-mcp"
+description = "MCP server that lets Cowork send local files to an onceover-remote analysis service"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "onceover-remote-mcp"
+path = "src/main.rs"
+
+[dependencies]
+onceover-remote-client = { workspace = true }
+onceover-remote-protocol = { workspace = true }
+rmcp = { workspace = true }
+schemars = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[dev-dependencies]
+onceover-remote-server = { workspace = true }
+rmcp = { workspace = true, features = ["client", "transport-child-process"] }
+arrow = { workspace = true }
+parquet = { workspace = true }
+tempfile = "3"
